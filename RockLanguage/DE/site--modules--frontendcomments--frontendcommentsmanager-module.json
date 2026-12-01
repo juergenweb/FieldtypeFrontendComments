@@ -226,6 +226,9 @@
         },
         "c80c46ac470408a9845b4780f021d593": {
             "text": "Standardm\u00e4\u00dfig k\u00f6nnen alle Benutzer mit der Berechtigung zum Bearbeiten von Seiten Kommentare \u00fcber den FrontendCommentsManager bearbeiten. Sie k\u00f6nnen jedoch auch eine eigene Berechtigung erstellen, wenn Sie dies m\u00f6chten."
+        },
+        "6f16223613fda356ecef1b571eb371fd": {
+            "text": "Sie haben ungespeicherte \u00c4nderungen. Sind Sie sicher, dass sie die Seite verlassen m\u00f6chten?"
         }
     }
 }
