@@ -2,6 +2,7 @@
     "name": "juergenweb/frontendcomments",
     "description": "FrontendComments - a ProcessWire module for displaying and managing comments on the frontend, including a PHPUnit-based test suite for its core logic",
     "type": "library",
+    "license": "MIT",
     "require": {
         "php": ">=8.1"
     },
