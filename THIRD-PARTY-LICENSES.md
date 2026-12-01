@@ -31,7 +31,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Star icons (img/star-full.svg, img/star-empty.svg, img/star-empty-unrated.svg, img/star-half.svg)
+## Star icons (img/star-full.svg, img/star-empty.svg)
 
 The star icons used for the rating widget are from [Font Awesome Free](https://fontawesome.com/),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each SVG file carries

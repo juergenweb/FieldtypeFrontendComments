@@ -183,10 +183,6 @@ This CSS file contains all general styles for all types of markups (frameworks a
     overflow: hidden;
 }
 
-.half-star {
-    background-image: url("../img/star-half.svg");
-}
-
 .fc-cancel-link-wrapper {
     padding-bottom: 20px;
 }
