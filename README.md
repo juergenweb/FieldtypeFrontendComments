@@ -57,6 +57,7 @@ Live example: [http://www.schulfreund.at](https://www.schulfreund.at/nachhilfeku
 * [Overwriting CSS styles with your custom values](#overwriting-css-styles-with-your-custom-values)
 * [Adding CSS and JS files manually to the website](#adding-css-and-js-files-manually-to-the-website)
 * [Comments manager](#comments-manager)
+* [Credits](#credits)
   
 
 ## Configurations
@@ -318,3 +319,7 @@ It is recommended to use the comment manager instead of editing comments inline.
 By default, every user with page-edit permission can edit comments inside the FrontendCommentsManager, but you can create your own permission and select this new permission inside the module configuration. Afterwards, only users who have this permission can edit the comments (except superusers, who are always allowed to edit them).
 
 After installing the module, you will find a new entry under "Settings". Click on the new entry to be redirected to the comment manager dashboard.
+
+## Credits
+
+The star rating widget on the frontend is built on [star-rating.js](https://github.com/pryley/star-rating.js) by pryley (MIT License), and its star icons are from [Font Awesome Free](https://fontawesome.com/) (CC BY 4.0). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for the full license texts.
