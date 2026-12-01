@@ -1,6 +1,14 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [2.0.1] - 2026-12-01
+
+* Fixed: Bundled star icon SVGs were Font Awesome Pro (commercial, non-free) icons, which should not have been distributed in this publicly licensed MIT module. Replaced with the equivalent Font Awesome Free icons (CC BY 4.0), and later updated from Font Awesome Free 6.7.2 to 7.3.1.
+* Fixed: Missing attribution for the bundled star-rating.js library (MIT License). Added THIRD-PARTY-LICENSES.md and a Credits section in README.md.
+* Removed: Two unreferenced, unused star icon SVGs (star-half.svg, star-empty-unrated.svg) and the dead CSS rule referencing them.
+* Added: GitHub Actions CI workflow testing against PHP 8.1 through 8.5 (PHPUnit test suite, php -l syntax check, composer validate).
+* Added: `"license": "MIT"` field to composer.json.
+
 ## [1.0.1] - 2025-06-11
 
 New status "featured" has been added. Can be used to create a list with selected comments only (for example for "Our customers say...")

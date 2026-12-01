@@ -927,7 +927,7 @@ class FieldtypeFrontendComments extends FieldtypeMulti implements ConfigurableMo
             'icon' => 'comments',
             'installs' => ['InputfieldFrontendComments'],
             'permanent' => false,
-            'version' => '2.0.0',
+            'version' => '2.0.1',
             'requires' => [
                 'FrontendForms>=3.0.2',
                 'PHP>=8.0',
