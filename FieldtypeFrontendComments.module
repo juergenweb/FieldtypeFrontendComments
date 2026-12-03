@@ -1040,7 +1040,7 @@ class FieldtypeFrontendComments extends FieldtypeMulti implements ConfigurableMo
             'input_fc_showtooltip' => ['$comments->disableTooltip(true); // true or false'],
 
         ];
-        if (!array_key_exists($field->name, $fields)) {
+        if (!array_key_exists($field->name ?? '', $fields)) {
             return;
         }
         $field->entityEncodeText = false;

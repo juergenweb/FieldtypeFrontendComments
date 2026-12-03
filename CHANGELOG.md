@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 * Removed: Two unreferenced, unused star icon SVGs (star-half.svg, star-empty-unrated.svg) and the dead CSS rule referencing them.
 * Added: GitHub Actions CI workflow testing against PHP 8.1 through 8.5 (PHPUnit test suite, php -l syntax check, composer validate).
 * Added: `"license": "MIT"` field to composer.json.
+* Fixed: PHP 8.1+ deprecation notice "Using null as the key parameter for array_key_exists() is deprecated" in `overwriteExamplesNotes()`, caused by `$field->name` sometimes being null.
 
 ## [1.0.1] - 2025-06-11
 
