@@ -1274,10 +1274,8 @@ class FrontendCommentsManager extends Process implements ConfigurableModule
 
         $changes = [];
 
-        $page = $this->comments->getPage();
         $field = $this->comments->getField();
         $fieldName = $field->get('name');
-        $comments = $page->$fieldName;
 
         foreach ($input as $name => $value) {
             if (str_starts_with($name, 'changes-') && $value == 'true') {
@@ -1286,8 +1284,37 @@ class FrontendCommentsManager extends Process implements ConfigurableModule
             }
         }
 
+        // The Comments Manager list can show comments belonging to many different pages at
+        // once (getComments() loads them with a single raw SQL query across the whole site),
+        // but $this->comments->getPage() only ever reflects one single, arbitrary page -
+        // whichever one happened to be set last while that list was being built (see the
+        // setPage() call inside getComments()'s fetch loop). Using that one shared page/array
+        // for every submitted change meant that any comment belonging to a DIFFERENT page was
+        // never found by findOne() below, so its status/feedback change was silently dropped -
+        // this is why edits appeared not to save and comments stayed "pending" forever.
+        // Fix: resolve each comment's own correct page individually (every comment already
+        // carries it, set in getComments()/the FrontendComment constructor) and load/cache
+        // that page's own, correctly scoped comments array - instead of reusing one shared
+        // page/array across the whole batch.
+        $pageCommentsCache = [];
+
         // loop over all comments that have been changed
         foreach ($changes as $id) {
+            $rawComment = $this->comments->findOne((int)$id);
+            if (!$rawComment) {
+                continue;
+            }
+
+            $page = $rawComment->get('page');
+            if (!$page) {
+                continue;
+            }
+
+            $pageId = $page->id;
+            if (!array_key_exists($pageId, $pageCommentsCache)) {
+                $pageCommentsCache[$pageId] = $page->$fieldName;
+            }
+            $comments = $pageCommentsCache[$pageId];
             $comment = $comments->findOne((int)$id);
 
             if ($comment) {

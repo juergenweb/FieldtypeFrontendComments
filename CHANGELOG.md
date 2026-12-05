@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 * Added: GitHub Actions CI workflow testing against PHP 8.1 through 8.5 (PHPUnit test suite, php -l syntax check, composer validate).
 * Added: `"license": "MIT"` field to composer.json.
 * Fixed: PHP 8.1+ deprecation notice "Using null as the key parameter for array_key_exists() is deprecated" in `overwriteExamplesNotes()`, caused by `$field->name` sometimes being null.
+* Fixed: In the Comments Manager (the admin overview listing comments across all pages), changing a comment's status or moderation feedback was silently not saved for any comment that did not belong to one specific, arbitrarily chosen page - which looked like status changes simply did nothing, with the comment staying "pending" no matter what was picked. Caused by `FrontendCommentsManager::___processInput()` resolving every submitted change against a single shared page/comments array instead of each comment's own page. Added a regression test covering comments spanning multiple pages in one submission.
 
 ## [1.0.1] - 2025-06-11
 

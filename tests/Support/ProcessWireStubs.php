@@ -458,6 +458,28 @@ namespace ProcessWire {
         }
 
         /**
+         * Real PW's WireArray::findOne($selector) - returns the first matching item, or null if
+         * none match. FrontendCommentsManager::___processInput() only ever calls this with a bare
+         * id (e.g. findOne((int)$id), no "field=value" selector syntax), which real PW's Selectors
+         * engine defaults to an id lookup for a WireArray of items that have an 'id' property -
+         * this stub mirrors that one specific case rather than the full selector grammar.
+         */
+        public function findOne(int|string $selector)
+        {
+            self::$calls[] = ['method' => 'findOne', 'selector' => (string)$selector];
+            if (is_int($selector) || ctype_digit((string)$selector)) {
+                foreach ($this->items as $item) {
+                    if ((string)$item->get('id') === (string)$selector) {
+                        return $item;
+                    }
+                }
+                return null;
+            }
+            $matches = $this->matchItems($this->items, $selector);
+            return $matches[0] ?? null;
+        }
+
+        /**
          * Real PW's WireArray::filter() - unlike find(), this MUTATES the array itself down to only
          * the matching items and returns $this (fluent), rather than returning a new array. This
          * distinction matters in production: FrontendComments::getCommentsForDisplay() calls
@@ -704,6 +726,11 @@ namespace ProcessWire {
     {
         protected string $ip = '127.0.0.1';
 
+        /** Last URL passed to redirect(), for tests that want to assert a redirect happened -
+         *  real PW's Session::redirect() halts the request entirely, which this stub deliberately
+         *  does not do, so a test can observe what ran right up to (and including) the call. */
+        public ?string $lastRedirectUrl = null;
+
         public function getIP(): string
         {
             return $this->ip;
@@ -713,11 +740,19 @@ namespace ProcessWire {
         {
             unset($this->data[$key]);
         }
+
+        public function redirect(string $url, $redirectType = true): void
+        {
+            $this->lastRedirectUrl = $url;
+        }
     }
 
     /** Real PW's WireInputData is the array-accessible bag ___processInput() receives its
-     *  submitted form values through (e.g. `$input['fieldname']`). */
-    class WireInputData implements \ArrayAccess
+     *  submitted form values through (e.g. `$input['fieldname']`). It is also iterable (foreach
+     *  ($input as $name => $value) is exactly how FrontendCommentsManager::___processInput() scans
+     *  for "changes-{id}" keys), so this stub implements IteratorAggregate too, not just
+     *  ArrayAccess. */
+    class WireInputData implements \ArrayAccess, \IteratorAggregate
     {
         public function __construct(protected array $data = [])
         {
@@ -745,6 +780,18 @@ namespace ProcessWire {
         public function offsetUnset($offset): void
         {
             unset($this->data[$offset]);
+        }
+
+        public function getIterator(): \Iterator
+        {
+            return new \ArrayIterator($this->data);
+        }
+
+        /** Mirrors real PW's WireInputData::get($key) used throughout ___processInput()
+         *  ($input->get('status-' . $id) etc.) - a thin alias over offsetGet(). */
+        public function get(string $key): mixed
+        {
+            return $this->offsetGet($key);
         }
     }
 
