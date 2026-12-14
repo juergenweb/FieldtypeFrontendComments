@@ -39,7 +39,9 @@ This module is in Beta stage - so please use it with care!
 * Overriding the default comment template of any theme (including "no framework") with your own template file, without touching the module's own files
 * Support for RockLanguage
 
-Live example: [http://www.schulfreund.at](https://www.schulfreund.at/nachhilfekurse/chemie-nachhilfe/)
+## Live examples
+* [http://www.schulfreund.at](https://www.schulfreund.at/nachhilfekurse/chemie-nachhilfe/)
+* [https://www.mannikocht.com/](https://www.mannikocht.com/kontakt/)
 
 ## Table of contents
 * [Configurations](#configurations)
